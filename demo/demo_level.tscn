@@ -1,0 +1,72 @@
+[gd_scene load_steps=9 format=3 uid="uid://flatoutdemo01"]
+
+[ext_resource type="PackedScene" path="res://addons/flatout_car/car.tscn" id="1_car"]
+[ext_resource type="Script" path="res://demo/hud.gd" id="2_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.35, 0.55, 0.85, 1)
+sky_horizon_color = Color(0.75, 0.82, 0.9, 1)
+ground_bottom_color = Color(0.2, 0.2, 0.22, 1)
+ground_horizon_color = Color(0.75, 0.82, 0.9, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="BoxShape3D" id="shape_floor"]
+size = Vector3(400, 1, 400)
+
+[sub_resource type="BoxShape3D" id="shape_ramp"]
+size = Vector3(14, 0.6, 22)
+
+[sub_resource type="PlaneMesh" id="mesh_floor"]
+size = Vector2(400, 400)
+
+[sub_resource type="StandardMaterial3D" id="mat_floor"]
+albedo_color = Color(0.3, 0.32, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="mesh_ramp"]
+size = Vector3(14, 0.6, 22)
+
+[sub_resource type="StandardMaterial3D" id="mat_ramp"]
+albedo_color = Color(0.55, 0.45, 0.25, 1)
+roughness = 0.8
+
+[node name="DemoLevel" type="Node3D"]
+script = ExtResource("2_hud")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.86, -0.35, 0.35, 0, 0.7, 0.7, -0.5, -0.61, 0.61, 0, 30, 0)
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("shape_floor")
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("mesh_floor")
+surface_material_override/0 = SubResource("mat_floor")
+
+[node name="Ramp" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.34, 0, -0.34, 0.94, 0, 1.6, -35)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramp"]
+shape = SubResource("shape_ramp")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ramp"]
+mesh = SubResource("mesh_ramp")
+surface_material_override/0 = SubResource("mat_ramp")
+
+[node name="Car" parent="." instance=ExtResource("1_car")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)

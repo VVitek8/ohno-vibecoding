@@ -1,0 +1,127 @@
+[gd_scene load_steps=12 format=3 uid="uid://flatoutcar001"]
+
+[ext_resource type="Script" path="res://addons/flatout_car/car.gd" id="1_car"]
+
+[sub_resource type="BoxShape3D" id="shape_body"]
+size = Vector3(1.9, 0.7, 4.2)
+
+[sub_resource type="StandardMaterial3D" id="mat_body"]
+albedo_color = Color(0.85, 0.15, 0.1, 1)
+metallic = 0.6
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="mat_glass"]
+albedo_color = Color(0.1, 0.12, 0.18, 1)
+metallic = 0.9
+roughness = 0.1
+
+[sub_resource type="StandardMaterial3D" id="mat_tire"]
+albedo_color = Color(0.08, 0.08, 0.08, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="mat_rim"]
+albedo_color = Color(0.75, 0.75, 0.8, 1)
+metallic = 1.0
+roughness = 0.25
+
+[sub_resource type="BoxMesh" id="mesh_body"]
+size = Vector3(1.8, 0.55, 4.1)
+
+[sub_resource type="BoxMesh" id="mesh_cabin"]
+size = Vector3(1.5, 0.5, 1.9)
+
+[sub_resource type="CylinderMesh" id="mesh_wheel"]
+top_radius = 0.36
+bottom_radius = 0.36
+height = 0.3
+radial_segments = 20
+
+[sub_resource type="CylinderMesh" id="mesh_rim"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.32
+radial_segments = 8
+
+[node name="Car" type="RigidBody3D"]
+script = ExtResource("1_car")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("shape_body")
+
+[node name="Chassis" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="Chassis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("mesh_body")
+surface_material_override/0 = SubResource("mat_body")
+
+[node name="Cabin" type="MeshInstance3D" parent="Chassis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0.2)
+mesh = SubResource("mesh_cabin")
+surface_material_override/0 = SubResource("mat_glass")
+
+[node name="Wheels" type="Node3D" parent="."]
+
+[node name="FL" type="Node3D" parent="Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, 1.35)
+
+[node name="FR" type="Node3D" parent="Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, 1.35)
+
+[node name="RL" type="Node3D" parent="Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, -1.25)
+
+[node name="RR" type="Node3D" parent="Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, -1.25)
+
+[node name="TireL" type="MeshInstance3D" parent="Wheels/FL"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+mesh = SubResource("mesh_wheel")
+surface_material_override/0 = SubResource("mat_tire")
+
+[node name="RimL" type="MeshInstance3D" parent="Wheels/FL"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+mesh = SubResource("mesh_rim")
+surface_material_override/0 = SubResource("mat_rim")
+
+[node name="TireR" type="MeshInstance3D" parent="Wheels/FR"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+mesh = SubResource("mesh_wheel")
+surface_material_override/0 = SubResource("mat_tire")
+
+[node name="RimR" type="MeshInstance3D" parent="Wheels/FR"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+mesh = SubResource("mesh_rim")
+surface_material_override/0 = SubResource("mat_rim")
+
+[node name="TireRL" type="MeshInstance3D" parent="Wheels/RL"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+mesh = SubResource("mesh_wheel")
+surface_material_override/0 = SubResource("mat_tire")
+
+[node name="RimRL" type="MeshInstance3D" parent="Wheels/RL"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+mesh = SubResource("mesh_rim")
+surface_material_override/0 = SubResource("mat_rim")
+
+[node name="TireRR" type="MeshInstance3D" parent="Wheels/RR"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+mesh = SubResource("mesh_wheel")
+surface_material_override/0 = SubResource("mat_tire")
+
+[node name="RimRR" type="MeshInstance3D" parent="Wheels/RR"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+mesh = SubResource("mesh_rim")
+surface_material_override/0 = SubResource("mat_rim")
+
+[node name="CameraPivot" type="SpringArm3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -5.5)
+spring_length = 1.5
+margin = 0.2
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0, 0, 0, 0.94, 0, 0, 0)
+current = true
+fov = 75.0
+far = 400.0
